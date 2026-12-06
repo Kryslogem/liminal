@@ -1,0 +1,12 @@
+# Render.com blueprint: one always-on Node web service that serves the game and the multiplayer WebSocket.
+services:
+  - type: web
+    name: liminal
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"

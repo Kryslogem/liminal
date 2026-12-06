@@ -1,0 +1,27 @@
+{
+  "name": "liminal",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "server": "node server/dev.js",
+    "build": "vite build && esbuild server/entry.js --bundle --platform=node --format=cjs --target=node18 --loader:.html=text --external:bufferutil --external:utf-8-validate --outfile=dist/liminal-server.cjs",
+    "start": "node dist/liminal-server.cjs",
+    "preview": "vite preview",
+    "build:exe": "npm run build && node scripts/build-exe.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6",
+    "vite": "^6.0.0",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
